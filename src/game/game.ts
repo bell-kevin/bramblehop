@@ -88,10 +88,10 @@ export interface Game {
 }
 
 const ENEMY_SIZE: Record<EnemyKind, [number, number]> = {
-  grubble: [14, 11],
-  thornback: [14, 12],
-  wisp: [12, 10],
-  hopper: [12, 12],
+  grubble: [13, 8],
+  thornback: [13, 8],
+  wisp: [12, 8],
+  hopper: [11, 7],
 };
 
 const ENEMY_SPEED: Record<EnemyKind, number> = { grubble: 30, thornback: 22, wisp: 0, hopper: 0 };
