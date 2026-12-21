@@ -1,34 +1,28 @@
 # Bramblehop
 
-[Play Bramblehop](https://bell-kevin.github.io/bramblehop/) in your browser.
+[Play Bramblehop](https://bell-kevin.github.io/bramblehop/)
 
-Guide Moss, a little leaf-eared woodland sprite, through nine hand-built trails. Follow the glowseeds from Greenwood Meadow into Glimmer Caves and ride the updrafts to the last moongate in Skyreach Heights.
-
-## Playing
+Guide Moss through nine trails in Greenwood Meadow, Glimmer Caves and Skyreach Heights. Reach the moongate at the right end of each trail to unlock the next one. Try to collect all 27 golden acorns, or replay a favorite level to improve your time.
 
 | Action | Keyboard | Touch |
 | --- | --- | --- |
-| Run | A / D or ← / → | Hold a direction or slide between arrows |
-| Jump | Space, W or ↑ | Tap the gold arrow |
-| Jump higher | Hold jump | Hold the gold arrow |
-| Pause | Esc or P | Tap the pause button |
+| Run | Left and right arrows or A and D | Hold or slide between arrows |
+| Jump | Space, Up, W or Z | Tap Jump |
+| Jump higher | Hold a jump key | Hold Jump |
+| Pause | Esc or P | Tap the pause icon |
 
-Touch a lantern to set a checkpoint. Falling costs a little time, but you keep your seeds and acorns. Bounce off enemies from above and avoid spiny backs. Green springs give you extra height. With a yellow sunpetal, hold jump on the way down to glide. The flower also absorbs one hit.
+Jump on enemies from above and steer clear of spiky thornbacks. A sunpetal absorbs one hit and lets you glide while holding jump. Spring leaves bounce you high, cracked rocks crumble, and rising wind carries you up. Touch a lantern to set your checkpoint. Retries are unlimited.
 
-Reaching a moongate opens the next trail. The trail map tracks your fastest time, best seed count and the three golden acorns on each trail. You can collect the 27 acorns over multiple runs.
+Best times, acorns, glowseed records and settings stay in this browser. Leaving a level returns you to its start on your next visit. Settings lets you switch between illustrated and pixel art, change sound and music independently, adjust touch controls and reduce motion. You can also reset your progress from the title screen settings after confirming. The graphics and audio are drawn and synthesized in the browser.
 
-Progress and settings stay in this browser's local storage. If storage is blocked, you can still play through the game in one session. Settings include independent sound and music switches, touch button size and visibility, and a reduced-motion option.
+## Development
 
-## Running locally
-
-Use Node.js 22.18 or later and npm.
+Use Node.js 22.18 or newer. Run the following from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
-
-Run the checks and preview the production build with the following commands.
 
 ```sh
 npm run lint
@@ -38,8 +32,8 @@ npm run build
 npm run preview
 ```
 
-The simulation runs at a fixed 120 steps per second. Level layouts and the tile key are in [levels.ts](src/game/levels.ts). The browser draws the scenery and characters directly on Canvas and synthesizes all audio with Web Audio. Vite produces a static site in `dist/` with relative asset paths, suitable for a GitHub Pages project site.
+Vite writes a static site to `dist/` with relative paths. The Pages workflow checks, builds and publishes pushes to `main` when GitHub Pages uses GitHub Actions as its source.
 
-## License
+The level layouts are in `src/game/levels.ts`. The simulation advances at 120 fixed steps per second. The replay tests finish every level using deterministic input sequences, with all hazards and moving platforms active. Browser input, pause handling and progress live in `src/main.ts`. The illustrated renderer lives in `src/paint.ts`. The pixel art renderer and original sprites are in `src/scene.ts` and `src/art.ts`. The soundtrack and effects are in `src/audio.ts`.
 
-[GNU Affero General Public License v3.0 or later](LICENSE).
+Licensed under [AGPL-3.0-or-later](LICENSE).

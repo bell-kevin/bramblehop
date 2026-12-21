@@ -1,47 +1,61 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#143e40" />
-    <meta
-      name="description"
-      content="Help Moss hop through nine hand-built levels, from Greenwood Meadow to the Summit Moongate. A free platform game for touch and keyboard."
-    />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Hop through nine woodland, cave and sky levels with Moss. Play Bramblehop on a keyboard or touch screen.">
+    <meta name="theme-color" content="#183e3b">
+    <link rel="icon" href="./icon.svg">
+    <link rel="stylesheet" href="./src/style.css">
     <title>Bramblehop</title>
-    <link rel="icon" href="./seed.svg" />
-    <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <main>
-      <div id="stage">
-        <canvas aria-label="Bramblehop game world"></canvas>
-        <div id="hud" hidden>
-          <span id="stage-name"></span>
-          <span id="loot"></span>
-          <button data-action="pause" aria-label="Pause" title="Pause (Esc)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="5" /></svg>
-          </button>
-          <progress aria-label="Distance to moongate" max="1"></progress>
-        </div>
-        <div id="notice" role="status"></div>
-      </div>
-      <div id="controls" hidden>
-        <div id="move">
-          <button aria-label="Left" data-key="left">
-            <svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" /></svg>
-          </button>
-          <button aria-label="Right" data-key="right">
-            <svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg>
-          </button>
-        </div>
-        <button aria-label="Jump" data-key="jump">
-          <svg viewBox="0 0 24 24"><path d="m4 12 8-8 8 8M12 4v16" /></svg>
+      <section id="home" aria-label="Bramblehop title screen">
+        <canvas id="clearing" aria-hidden="true"></canvas>
+        <h1 aria-label="Bramblehop"><span id="name">Bramble<span>hop</span></span><canvas id="logo" width="185" height="36" aria-hidden="true"></canvas></h1>
+        <nav aria-label="Start game">
+          <button id="play" class="primary"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg><span>Play</span></button>
+          <div class="pair"><button id="levels">Levels</button><button id="help">How to play</button></div>
+        </nav>
+        <button id="settings" class="square" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 1h6v3l2 1 3-1 3 5-3 2v2l3 2-3 5-3-1-2 1v3H9v-3l-2-1-3 1-3-5 3-2v-2L1 9l3-5 3 1 2-1zm3 7a4 4 0 1 0 0 8 4 4 0 1 0 0-8"/></svg>
         </button>
-      </div>
-      <section id="menu" aria-label="Game menu"></section>
+        <p id="warning" role="status" hidden>Storage is blocked. Progress lasts until you leave.</p>
+        <footer>
+          <span><canvas class="acorn" width="14" height="13" aria-label="Acorns"></canvas> <b id="total"></b></span>
+          <a href="https://github.com/bell-kevin/bramblehop" rel="noopener" target="_blank">Source code</a>
+        </footer>
+      </section>
+      <section id="game" hidden aria-label="Game">
+        <header>
+          <strong id="stage"></strong>
+          <span class="counter"><canvas id="seed" width="9" height="9" aria-label="Glowseeds"></canvas> <span id="seeds"></span></span>
+          <span class="counter"><canvas class="acorn" width="14" height="13" aria-label="Acorns"></canvas> <span id="acorns"></span></span>
+          <time id="timer"></time>
+          <button id="pause" class="square" title="Pause" aria-label="Pause">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14h4V1zm8 0v14h4V1z"/></svg>
+          </button>
+        </header>
+        <div id="track" role="img" aria-label="Distance along the trail"><span></span></div>
+        <div id="view">
+          <canvas id="world" aria-label="Move Moss to the right and jump to reach the moongate."></canvas>
+          <div id="notice" role="status" hidden></div>
+        </div>
+        <div id="pad" hidden>
+          <button data-control="left" aria-label="Move left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 1v14L2 8z"/></svg></button>
+          <button data-control="right" aria-label="Move right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14l12-7z"/></svg></button>
+          <button data-control="jump" class="primary">Jump</button>
+        </div>
+        <p id="keys"><kbd>←</kbd> <kbd>→</kbd> Move &nbsp; <kbd>Space</kbd> Jump · Hold to go higher &nbsp; <kbd>Esc</kbd> Pause</p>
+      </section>
     </main>
-    <noscript>Please enable JavaScript to play Bramblehop.</noscript>
+    <dialog aria-labelledby="heading">
+      <h2 id="heading"></h2>
+      <div id="content"></div>
+      <button id="back">Back</button>
+    </dialog>
+    <noscript>Bramblehop needs JavaScript to run.</noscript>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

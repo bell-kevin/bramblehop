@@ -11,6 +11,7 @@ export interface LevelRecord {
 export interface Settings {
   sound: boolean;
   music: boolean;
+  graphics: 'illustrated' | 'pixel';
   /** Show the on-screen buttons: automatically on touch screens, always, or never. */
   touch: 'auto' | 'on' | 'off';
   buttonSize: 'small' | 'medium' | 'large';
@@ -29,6 +30,7 @@ export interface SaveData {
 export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   music: true,
+  graphics: 'illustrated',
   touch: 'auto',
   buttonSize: 'medium',
   motion: 'system',
@@ -72,6 +74,7 @@ export function parseSave(raw: string | null): SaveData {
     music: typeof s.music === 'boolean' ? s.music : DEFAULT_SETTINGS.music,
     touch: pick(s.touch, ['auto', 'on', 'off'] as const, DEFAULT_SETTINGS.touch),
     buttonSize: pick(s.buttonSize, ['small', 'medium', 'large'] as const, DEFAULT_SETTINGS.buttonSize),
+    graphics: pick(s.graphics, ['illustrated', 'pixel'] as const, DEFAULT_SETTINGS.graphics),
     motion: pick(s.motion, ['system', 'reduced', 'full'] as const, DEFAULT_SETTINGS.motion),
   };
   save.last = typeof d.last === 'string' ? d.last : null;

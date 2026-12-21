@@ -2,8 +2,7 @@ import { TILE, ROWS, PLATFORM_W } from './game/constants.ts';
 import { T, DECO, type Theme } from './game/level.ts';
 import { type Game, type Enemy, type GameEvent } from './game/game.ts';
 
-const canvas = document.querySelector('canvas')!;
-const c = canvas.getContext('2d', { alpha: false })!;
+let c: CanvasRenderingContext2D;
 const H = ROWS * TILE;
 let width = 420;
 let time = 0;
@@ -210,8 +209,8 @@ function leafCluster(x: number, y: number, scale: number, light: string, shade: 
   c.restore();
 }
 
-export function title(t: number) {
-  begin(t);
+export function title(ctx: CanvasRenderingContext2D, t: number) {
+  begin(ctx, t);
   background('meadow', 0, true);
   const small = width < 230;
   const inset = small ? 1 : width * 0.1;
@@ -371,6 +370,10 @@ function tiles(g: Game, camera: number) {
 type Spark = { x: number; y: number; life: number; color: string; start: number };
 const sparks: Spark[] = [];
 
+export function clearBursts() {
+  sparks.length = 0;
+}
+
 export function burst(event: GameEvent, now: number) {
   const color =
     event.type === 'shrink' || event.type === 'tumble' ? '#ff8857' : event.type === 'land' ? cream : sun;
@@ -380,7 +383,9 @@ export function burst(event: GameEvent, now: number) {
   }
 }
 
-function begin(t: number) {
+function begin(ctx: CanvasRenderingContext2D, t: number) {
+  c = ctx;
+  const canvas = c.canvas;
   const ratio = Math.min(2, window.devicePixelRatio || 1);
   const w = Math.max(1, Math.round(canvas.clientWidth * ratio));
   const h = Math.max(1, Math.round(canvas.clientHeight * ratio));
@@ -395,14 +400,18 @@ function begin(t: number) {
   c.lineCap = 'round';
 }
 
-export function draw(g: Game, reduced: boolean) {
-  begin(reduced ? 0 : g.time);
+export function draw(ctx: CanvasRenderingContext2D, g: Game, reduced: boolean) {
+  begin(ctx, reduced ? 0 : g.time);
   const p = g.player;
   const camera = Math.max(0, Math.min(g.world.cols * TILE - width, p.x - width * 0.34));
   background(g.def.theme, camera, false);
   at(-camera, 0);
   tiles(g, camera);
   for (const platform of g.world.platforms) {
+    const horizontal = platform.axis === 'x';
+    for (let pos = platform.min; pos <= platform.max; pos += 6) {
+      oval((horizontal ? pos : platform.x) + PLATFORM_W / 2, (horizontal ? platform.y : pos) + 3, 0.9, 0.9, '#ffffffaa');
+    }
     at(platform.x, platform.y);
     fill(ink, 0, 0, PLATFORM_W, 6);
     fill('#39b6bb', 1, 1, PLATFORM_W - 2, 4);
@@ -442,7 +451,7 @@ export function draw(g: Game, reduced: boolean) {
   at(p.x + p.w / 2, p.y + p.h);
   c.scale(p.facing, 1);
   if (p.invuln > 0) c.globalAlpha = 0.68 + 0.26 * cos(time * 18);
-  if (g.status === 'tumbling') c.rotate(time * 8);
+  if (!reduced && g.status === 'tumbling') c.rotate(g.statusTime * 8);
   moss((sin(time * 18) * p.vx) / 118, !p.onGround, p.bloom, p.gliding);
   c.restore();
   for (let i = sparks.length - 1; i >= 0; i--) {
