@@ -135,16 +135,33 @@ dialog {
   max-height: 88dvh;
   overscroll-behavior: contain;
 }
+/* Keep the title and Back/Resume outside the scrolling area. A sticky
+   button inside the scroller can cover settings or lower level rows. */
+dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
 dialog::backdrop { background: #071c2da6 }
 dialog h2 { color: #ffe27a; margin: 0 0 0.6em; text-align: center; line-height: 1.15 }
 dialog h3 { margin: 0.6rem 0 0; font-size: 1em; color: #c3eda7 }
 dialog p { font-weight: 500; font-size: 0.94em; line-height: 1.5 }
 dialog b { color: #f9df88 }
 dialog button { width: 100% }
-#content { display: grid; gap: 0.8rem }
+#content {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-inline: -8px;
+  padding: 7px 8px 9px;
+}
 #content .stage { justify-content: space-between; text-align: left; font-size: 0.9em }
 #content .stage span { color: #bce9c7; white-space: nowrap; font-size: 0.85em }
-#back { margin-top: 1rem }
+#back { margin-top: 0.65rem }
 label { display: flex; align-items: center; justify-content: space-between; gap: 0.5em }
 input { width: 24px; height: 24px; accent-color: #e8ba48 }
 select { font-size: 0.92em; max-width: 54% }
@@ -181,9 +198,6 @@ select { font-size: 0.92em; max-width: 54% }
 #track { width: 100%; height: 5px; background: #2b6250 }
 #track span { display: block; width: 100%; height: 100%; background: #fcd553; transform-origin: left }
 @media (max-aspect-ratio: 3/4) {
-  #game { justify-content: center }
-  #view { margin-block: 0 }
-  #game::before, #game::after { content: ""; flex: 1; max-height: 6dvh }
   #pad { padding-inline: 4vw; gap: 3vw }
 }
 
@@ -202,7 +216,6 @@ select { font-size: 0.92em; max-width: 54% }
   text-align: center;
 }
 .danger { color: #ffc4ae; background: #653938 }
-#back { position: sticky; bottom: 0 }
 #content .stage { flex-wrap: wrap }
 #content .stage span { display: inline-flex; align-items: center; gap: 0.25em }
 #content .stage canvas { width: 1.25em; height: auto }

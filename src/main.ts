@@ -126,7 +126,7 @@ function show(title: string, back: () => void, backLabel = 'Back') {
   el('heading').textContent = title;
   el('content').replaceChildren();
   if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
+  el('content').scrollTop = 0;
   el('back').focus({ preventScroll: true });
 }
 
