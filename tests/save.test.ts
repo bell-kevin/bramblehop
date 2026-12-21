@@ -60,4 +60,5 @@ test('Continue opens the last unfinished level played, or the next new one', () 
 test('times read as minutes and seconds', () => {
   assert.equal(formatTime(0), '0:00.0');
   assert.equal(formatTime(65.25), '1:05.3');
+  assert.equal(formatTime(59.99), '1:00.0');
 });

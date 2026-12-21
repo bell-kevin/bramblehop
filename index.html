@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#143e40" />
+    <meta
+      name="description"
+      content="Help Moss hop through nine hand-built levels, from Greenwood Meadow to the Summit Moongate. A free platform game for touch and keyboard."
+    />
+    <title>Bramblehop</title>
+    <link rel="icon" href="./seed.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <div id="stage">
+        <canvas aria-label="Bramblehop game world"></canvas>
+        <div id="hud" hidden>
+          <span id="stage-name"></span>
+          <span id="loot"></span>
+          <button data-action="pause" aria-label="Pause" title="Pause (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="5" /></svg>
+          </button>
+          <progress aria-label="Distance to moongate" max="1"></progress>
+        </div>
+        <div id="notice" role="status"></div>
+      </div>
+      <div id="controls" hidden>
+        <div id="move">
+          <button aria-label="Left" data-key="left">
+            <svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" /></svg>
+          </button>
+          <button aria-label="Right" data-key="right">
+            <svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg>
+          </button>
+        </div>
+        <button aria-label="Jump" data-key="jump">
+          <svg viewBox="0 0 24 24"><path d="m4 12 8-8 8 8M12 4v16" /></svg>
+        </button>
+      </div>
+      <section id="menu" aria-label="Game menu"></section>
+    </main>
+    <noscript>Please enable JavaScript to play Bramblehop.</noscript>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

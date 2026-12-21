@@ -117,8 +117,9 @@ export function continueLevel(save: SaveData, order: string[]): string {
 }
 
 export function formatTime(seconds: number): string {
-  const s = Math.max(0, seconds);
-  const m = Math.floor(s / 60);
-  const rest = s - m * 60;
+  // Round the total first so a run of 59.99 s reads 1:00.0.
+  const tenths = Math.round(Math.max(0, seconds) * 10);
+  const m = Math.floor(tenths / 600);
+  const rest = (tenths % 600) / 10;
   return `${m}:${rest.toFixed(1).padStart(4, '0')}`;
 }
